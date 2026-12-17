@@ -4,6 +4,10 @@ Transforms `youtube.com` into a calm, light streaming interface with a responsiv
 
 Made by Raunak Paswan - [github.com/PaswanRaunak](https://github.com/PaswanRaunak)
 
+## Demo
+
+[![Watch demo](https://img.youtube.com/vi/6LP0kPXDR1o/0.jpg)](https://youtu.be/6LP0kPXDR1o)
+
 ## Load Unpacked (Chrome / Edge / Brave / Arc)
 
 1. Open `chrome://extensions`
