@@ -1,0 +1,160 @@
+/*
+ * Lumen Design Tokens
+ * Glass materials. The curved lens is provided by glass.js where supported.
+ * Locked theme: Cinema Dark | Locked accent: Cinema Azure (#0A84FF)
+ * Typeface: Plus Jakarta Sans, bundled locally in assets/fonts (SIL OFL 1.1).
+ * Note: Explicit px font sizes are used on injected components because YouTube sets
+ * html { font-size: 10px }, which would otherwise shrink rem-based typography.
+ */
+
+:root {
+  --gt-bg-canvas: #080b12;
+  --gt-bg-elevated: #111722;
+  --gt-bg-card: rgba(255, 255, 255, 0.05);
+  --gt-bg-card-hover: rgba(255, 255, 255, 0.085);
+  --gt-bg-solid-chrome: #10121a;
+
+  /* Single locked accent color */
+  --gt-accent: #0a84ff;
+  --gt-accent-hover: #3da1ff;
+  --gt-accent-soft: rgba(10, 132, 255, 0.24);
+  --gt-accent-glow: rgba(10, 132, 255, 0.45);
+  --gt-accent-contrast: #ffffff;
+
+  /* Text hierarchy (WCAG AA+ over dark canvas & scrims) */
+  --gt-text-primary: #f5f5f7;
+  --gt-text-secondary: rgba(239, 244, 255, 0.8);
+  --gt-text-muted: rgba(225, 235, 252, 0.68);
+
+  --gt-glass-tint:
+    radial-gradient(ellipse 70% 90% at 0% 0%, rgb(217 240 255 / 12%), transparent 75%),
+    linear-gradient(132deg, rgb(207 231 255 / 7%), transparent 44%, rgb(181 214 252 / 7%));
+  --gt-transparency: .52;
+  --gt-blur: 12px;
+  --gt-glass-chrome-bg: var(--gt-glass-tint), rgb(10 17 30 / calc(1 - var(--gt-transparency)));
+  --gt-glass-text-shadow: 0 1px 3px rgb(0 3 14 / clamp(0, (var(--gt-transparency) - .55) * 2, .9));
+  /* A darker base keeps dialog controls readable above white video frames. */
+  --gt-glass-popover-bg: var(--gt-glass-tint), rgb(12 19 32 / calc(1 - var(--gt-transparency) * .65));
+  --gt-glass-pill-bg: rgb(204 229 255 / 12%);
+  --gt-glass-pill-hover: rgb(210 233 255 / 18%);
+  --gt-glass-border: rgb(206 231 255 / 24%);
+  --gt-glass-border-strong: rgb(220 240 255 / 38%);
+  --gt-glass-specular: inset 0 1px 0 rgb(255 255 255 / 42%),
+    inset 1px 0 1px rgb(225 243 255 / 15%), inset -1px -1px 1px rgb(195 224 255 / 16%),
+    inset 0 -4px 7px rgb(174 216 255 / 6%), inset 0 3px 9px rgb(227 245 255 / 7%);
+  --gt-glass-shadow: 0 14px 36px rgb(0 4 16 / 29%), 0 3px 9px rgb(0 2 12 / 24%);
+  --gt-glass-blur: blur(calc(var(--gt-blur) * 1.5)) saturate(155%);
+  --gt-glass-accent: linear-gradient(160deg, #1985e8, #0564cd 60%, #0757b8);
+  --gt-glass-switch: linear-gradient(165deg, #5fc0ff, #0a84ff 48%, #0564d9);
+
+  /* Shape consistency lock (concentric radii) */
+  --gt-radius-card: 20px;
+  --gt-radius-thumb: 12px;
+  --gt-radius-panel: 20px;
+  --gt-radius-pill: 9999px;
+
+  /* Typography */
+  --gt-font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI",
+    Roboto, sans-serif;
+
+  /* Layout geometry */
+  --gt-rail-width: 232px;
+  --gt-rail-compact-width: 72px;
+
+  /* CSS fallback curves for short hover and press feedback. */
+  --gt-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --gt-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --gt-duration-ui: 280ms;
+  --gt-duration-press: 90ms;
+  --gt-release: 250ms var(--gt-ease-spring);
+}
+
+@supports (animation-timing-function: linear(0, 1)) {
+  :root {
+    --gt-ease-spring: linear(0, .055 5%, .18 10%, .495 20%, .742 30%, .9 40%,
+      .979 50%, 1.009 61%, 1.012 68%, 1.005 82%, 1);
+  }
+}
+
+/* The highlight moves inside a stationary clip, so it never increases scrollable bounds. */
+.gt-reflection {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 200ms var(--gt-ease-out);
+}
+
+.gt-reflection.is-lit {
+  opacity: 1;
+}
+
+.gt-reflection::before {
+  content: "";
+  position: absolute;
+  top: -115px;
+  left: -145px;
+  width: 290px;
+  height: 230px;
+  background: radial-gradient(ellipse, rgb(224 244 255 / 15%), rgb(165 218 255 / 6%) 38%, transparent 70%);
+  transform: translate3d(var(--gt-reflection-x, 0px), var(--gt-reflection-y, 0px), 0);
+}
+
+/* Reflect a narrow white glint along the nearest part of the curved rim. */
+.gt-reflection::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: radial-gradient(115px 100px at var(--gt-reflection-x) var(--gt-reflection-y),
+    rgb(255 255 255 / 92%), rgb(175 216 255 / 30%) 55%, transparent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  :root {
+    --gt-glass-chrome-bg: var(--gt-bg-solid-chrome);
+    --gt-glass-popover-bg: #181b24;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  :root {
+    --gt-glass-chrome-bg: var(--gt-bg-solid-chrome);
+    --gt-glass-popover-bg: #181b24;
+    --gt-glass-pill-bg: #232734;
+    --gt-glass-pill-hover: #2f3446;
+    --gt-bg-card: #12141b;
+    --gt-bg-card-hover: #191c26;
+    --gt-glass-blur: none;
+    --gt-glass-tint: none;
+    --gt-glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --gt-glass-chrome-bg: #0b0c10;
+    --gt-glass-popover-bg: #101218;
+    --gt-glass-border: rgba(255, 255, 255, 0.42);
+    --gt-text-secondary: rgba(255, 255, 255, 0.92);
+    --gt-glass-blur: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce),
+       (prefers-contrast: more), (forced-colors: active) {
+  .gt-reflection { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --gt-duration-ui: 1ms !important;
+    --gt-duration-press: 1ms;
+    --gt-release: 0ms linear !important;
+  }
+}

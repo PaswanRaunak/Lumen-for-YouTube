@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "Lumen for YouTube",
+  "version": "1.1.0",
+  "description": "A dark glass interface for YouTube with a featured carousel, compact navigation and video-reactive ambient light.",
+  "minimum_chrome_version": "108",
+  "author": "Rounak Paswan",
+  "homepage_url": "https://github.com/PaswanRaunak/Lumen-for-YouTube",
+  "icons": {
+    "16": "assets/icon-16.png",
+    "48": "assets/icon-48.png",
+    "128": "assets/icon-128.png"
+  },
+  "permissions": [
+    "storage",
+    "clipboardWrite"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/fonts/*.woff2"
+      ],
+      "matches": [
+        "https://www.youtube.com/*"
+      ]
+    }
+  ],
+  "action": {
+    "default_title": "Lumen Settings",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "assets/icon-16.png",
+      "48": "assets/icon-48.png",
+      "128": "assets/icon-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "css": [
+        "src/styles/tokens.css",
+        "src/styles/glass-ott.css"
+      ],
+      "js": [
+        "src/content/core.js",
+        "src/content/glass.js",
+        "src/content/main.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

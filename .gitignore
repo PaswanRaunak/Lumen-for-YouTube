@@ -1,0 +1,25 @@
+# Local tools and reports
+brag-output*/
+.brag-output*/
+graphify-out/
+.graphify-out/
+.workbuddy-ai/
+node_modules/
+
+# Local exports
+/*.zip
+/promo/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*

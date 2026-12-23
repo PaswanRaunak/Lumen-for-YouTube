@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lumen Settings</title>
+    <link rel="stylesheet" href="../styles/fonts.css" />
+    <link rel="stylesheet" href="../styles/tokens.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup-shell">
+      <header class="popup-header">
+        <div class="popup-brand">
+          <span class="popup-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1C13.5 8.3 15.7 10.5 23 12C15.7 13.5 13.5 15.7 12 23C10.5 15.7 8.5 13.5 1 12C8.5 10.5 10.5 8.3 12 1Z"/></svg>
+          </span>
+          <div class="popup-brand-text">
+            <h1 class="popup-title" translate="no">Lumen</h1>
+            <p class="popup-subtitle">for YouTube</p>
+          </div>
+        </div>
+        <label class="mode-control" for="opt-enabled">
+          <span id="mode-status" role="status">Glass Mode</span>
+          <input id="opt-enabled" type="checkbox" class="toggle-input" aria-label="Glass Mode" />
+        </label>
+      </header>
+
+      <div class="tabs" role="tablist" aria-label="Settings">
+        <button id="tab-glass" type="button" role="tab" aria-selected="true" aria-controls="glass-panel">Glass &amp; motion</button>
+        <button id="tab-general" type="button" role="tab" aria-selected="false" aria-controls="general-panel" tabindex="-1">General</button>
+      </div>
+
+      <section id="glass-panel" role="tabpanel" aria-labelledby="tab-glass">
+        <div class="preview" aria-label="Live glass preview" role="group">
+          <button id="replay" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/>
+            </svg>
+            <span>Replay spring</span>
+          </button>
+        </div>
+        <div class="glass-sliders" role="group" aria-label="Glass settings">
+          <div class="slider-row">
+            <div class="slider-meta">
+              <label for="opt-transparency">Transparency</label>
+              <output id="val-transparency" for="opt-transparency" class="slider-val">52%</output>
+            </div>
+            <input id="opt-transparency" type="range" min="0" max="100" value="52" class="popup-range" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-meta">
+              <label for="opt-glass-blur">Glass blur</label>
+              <output id="val-glass-blur" for="opt-glass-blur" class="slider-val">12px</output>
+            </div>
+            <input id="opt-glass-blur" type="range" min="0" max="36" value="12" class="popup-range" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-meta">
+              <label for="opt-refraction">Refraction strength</label>
+              <output id="val-refraction" for="opt-refraction" class="slider-val">100%</output>
+            </div>
+            <input id="opt-refraction" type="range" min="0" max="200" value="100" class="popup-range" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-meta">
+              <label for="opt-spring">Spring bounce</label>
+              <output id="val-spring" for="opt-spring" class="slider-val">50%</output>
+            </div>
+            <input id="opt-spring" type="range" min="0" max="100" value="50" class="popup-range" />
+          </div>
+          <div class="glass-actions">
+            <span id="preview-status" role="status">Live preview</span>
+            <button id="reset-glass" type="button" class="popup-btn">Reset defaults</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="general-panel" role="tabpanel" aria-labelledby="tab-general" hidden>
+        <div class="popup-group" role="group" aria-label="Display controls">
+          <label class="toggle-row" for="opt-hero">
+            <span class="toggle-text">
+              <span class="toggle-name">Hero banner</span>
+              <span class="toggle-desc">Feature videos from your home feed</span>
+            </span>
+            <input id="opt-hero" type="checkbox" class="toggle-input" />
+          </label>
+
+          <label class="toggle-row" for="opt-compact">
+            <span class="toggle-text">
+              <span class="toggle-name">Compact sidebar</span>
+              <span class="toggle-desc">Show only icons on desktop</span>
+            </span>
+            <input id="opt-compact" type="checkbox" class="toggle-input" />
+          </label>
+
+          <label class="toggle-row" for="opt-shorts">
+            <span class="toggle-text">
+              <span class="toggle-name">Hide Shorts shelves</span>
+              <span class="toggle-desc">Remove Shorts from your feed</span>
+            </span>
+            <input id="opt-shorts" type="checkbox" class="toggle-input" />
+          </label>
+
+          <label class="toggle-row" for="opt-ambient">
+            <span class="toggle-text">
+              <span class="toggle-name">Ambient light</span>
+              <span class="toggle-desc">Light the player and hero backdrop</span>
+            </span>
+            <input id="opt-ambient" aria-controls="ambient-tuning" type="checkbox" class="toggle-input" />
+          </label>
+
+          <div id="ambient-tuning" class="slider-group" role="group" aria-label="Player glow" hidden>
+            <div class="slider-row">
+              <div class="slider-meta">
+                <label for="opt-blur">Ambient blur</label>
+                <span id="val-blur" class="slider-val">40px</span>
+              </div>
+              <input id="opt-blur" type="range" min="8" max="120" class="popup-range" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-meta">
+                <label for="opt-spread">Spread</label>
+                <span id="val-spread" class="slider-val">260%</span>
+              </div>
+              <input id="opt-spread" type="range" min="100" max="320" class="popup-range" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-meta">
+                <label for="opt-intensity">Intensity</label>
+                <span id="val-intensity" class="slider-val">90%</span>
+              </div>
+              <input id="opt-intensity" type="range" min="20" max="100" class="popup-range" />
+            </div>
+          </div>
+        </div>
+        <div class="popup-footer-row notes">
+          <span id="fb-count" class="fb-count" aria-live="polite">No notes saved</span>
+          <button id="copy-fb" disabled type="button" class="popup-btn">Copy feedback JSON</button>
+        </div>
+      </section>
+
+      <span id="popup-error" role="alert" hidden></span>
+      <footer class="popup-footer">
+        <div class="popup-footer-row popup-credit">
+          <span class="popup-author">by Rounak Paswan</span>
+          <a
+            class="popup-link"
+            href="https://github.com/PaswanRaunak/Lumen-for-YouTube"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
+          >
+        </div>
+      </footer>
+    </main>
+    <script src="../content/core.js"></script>
+    <script src="../content/glass.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

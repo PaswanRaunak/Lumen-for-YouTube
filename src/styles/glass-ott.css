@@ -1,0 +1,2135 @@
+/*
+ * Lumen OTT Layout & Glass Overrides
+ * Strictly scoped behind html.gt-enabled so toggling Classic mode restores YouTube instantly.
+ * Explicit px units are used on injected elements because YouTube sets html { font-size: 10px }.
+ */
+
+html.gt-enabled {
+  color-scheme: dark;
+  /* Use scoped YouTube tokens so a native light theme never paints black text
+     on the cinema canvas. Removing gt-enabled restores the site's own palette. */
+  --yt-spec-base-background: var(--gt-bg-canvas) !important;
+  --yt-spec-general-background-a: var(--gt-bg-canvas) !important;
+  --yt-spec-general-background-b: var(--gt-bg-elevated) !important;
+  --yt-spec-raised-background: #171e2a !important;
+  --yt-spec-menu-background: #151c28 !important;
+  --ytd-searchbox-text-color: var(--gt-text-primary) !important;
+  --ytd-searchbox-legacy-button-color: var(--gt-glass-pill-bg) !important;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+/* Quiet dark scrollbar over the whole document */
+html.gt-enabled::-webkit-scrollbar {
+  width: 10px;
+}
+
+html.gt-enabled::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html.gt-enabled::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.16);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: var(--gt-radius-pill);
+}
+
+html.gt-enabled::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+html.gt-enabled ::selection {
+  background: rgba(10, 132, 255, 0.42);
+  color: #ffffff;
+}
+
+html.gt-enabled,
+html.gt-enabled body,
+html.gt-enabled ytd-app {
+  background-color: var(--gt-bg-canvas) !important;
+  color: var(--gt-text-primary) !important;
+  font-family: var(--gt-font-sans) !important;
+  min-height: 100dvh;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* Hide YouTube default chrome replaced by our single Liquid Glass rail */
+html.gt-enabled #guide,
+html.gt-enabled tp-yt-app-drawer#guide,
+html.gt-enabled ytd-mini-guide-renderer {
+  display: none !important;
+}
+
+/* Optional clutter reduction (toggleable via html.gt-hide-shorts) */
+html.gt-enabled.gt-hide-shorts ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html.gt-enabled.gt-hide-shorts ytd-rich-section-renderer:has(ytm-shorts-lockup-view-model),
+html.gt-enabled.gt-hide-shorts ytd-reel-shelf-renderer {
+  display: none !important;
+}
+
+/* Floating Liquid Glass Topbar (single line, scroll-edge fade, zero right-edge clip) */
+/* The id is not required anywhere below: a signed-in session can put the id on a wrapper
+   instead of the element, which silently dropped the whole topbar treatment. */
+html.gt-enabled #masthead-container {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  z-index: 2200 !important;
+  padding: 12px 18px 16px !important;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 9, 12, 0.62) 0%,
+    rgba(8, 9, 12, 0.14) 68%,
+    transparent 100%
+  ) !important;
+  pointer-events: none;
+}
+
+html.gt-enabled ytd-masthead,
+html.gt-enabled #masthead:not(ytd-masthead):not(:has(ytd-masthead)) {
+  pointer-events: auto;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  height: 54px !important;
+  max-height: 54px !important;
+  border-radius: var(--gt-radius-pill) !important;
+  border: 1px solid var(--gt-glass-border) !important;
+  background: var(--gt-glass-chrome-bg) !important;
+  backdrop-filter: var(--gt-refraction, var(--gt-glass-blur)) !important;
+  box-shadow: var(--gt-glass-specular), var(--gt-glass-shadow) !important;
+  padding: 0 18px !important;
+  transition: background-color var(--gt-duration-ui) var(--gt-ease-spring);
+}
+
+/* YouTube draws a separate opaque plate one level below the masthead. */
+html.gt-enabled ytd-masthead > #background,
+html.gt-enabled ytd-masthead #background.ytd-masthead {
+  display: none !important;
+}
+
+html.gt-enabled ytd-topbar-logo-renderer svg,
+html.gt-enabled yt-searchbox,
+html.gt-enabled yt-searchbox input,
+html.gt-enabled ytd-searchbox input {
+  color: var(--gt-text-primary) !important;
+}
+
+html.gt-enabled :is(yt-searchbox, ytd-searchbox) input::placeholder {
+  color: var(--gt-text-muted) !important;
+}
+
+html.gt-enabled ytd-feed-nudge-renderer #content-wrapper {
+  background: var(--gt-glass-chrome-bg) !important;
+  border: 1px solid var(--gt-glass-border) !important;
+  border-radius: var(--gt-radius-card) !important;
+  box-shadow: var(--gt-glass-specular);
+}
+
+html.gt-enabled ytd-masthead #container.ytd-masthead {
+  height: 54px !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+html.gt-enabled ytd-masthead #guide-button {
+  display: none !important;
+}
+
+/* Seamless Unified Liquid Glass search capsule */
+html.gt-enabled yt-searchbox,
+html.gt-enabled ytd-searchbox {
+  max-width: 560px !important;
+}
+
+html.gt-enabled yt-searchbox .ytSearchboxComponentHost,
+html.gt-enabled ytd-searchbox #search-form.ytd-searchbox {
+  border-radius: var(--gt-radius-pill) !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.gt-enabled ytd-searchbox #container.ytd-searchbox,
+html.gt-enabled yt-searchbox .ytSearchboxComponentInputBox {
+  box-sizing: border-box !important;
+  border-radius: var(--gt-radius-pill) 0 0 var(--gt-radius-pill) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-right: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  height: 36px !important;
+}
+
+html.gt-enabled yt-searchbox .ytSearchboxComponentInputBox > *,
+html.gt-enabled ytd-searchbox #search-input.ytd-searchbox {
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+html.gt-enabled ytd-searchbox #search-icon-legacy.ytd-searchbox,
+html.gt-enabled yt-searchbox .ytSearchboxComponentSearchButton {
+  border-radius: 0 var(--gt-radius-pill) var(--gt-radius-pill) 0 !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.1) !important;
+  height: 36px !important;
+}
+
+html.gt-enabled yt-searchbox:focus-within .ytSearchboxComponentInputBox,
+html.gt-enabled ytd-searchbox:focus-within #container.ytd-searchbox {
+  border-color: var(--gt-accent) !important;
+}
+
+html.gt-enabled yt-searchbox:focus-within .ytSearchboxComponentSearchButton,
+html.gt-enabled ytd-searchbox:focus-within #search-icon-legacy.ytd-searchbox {
+  border-color: var(--gt-accent) !important;
+}
+
+html.gt-enabled #voice-search-button.ytd-masthead,
+html.gt-enabled #buttons.ytd-masthead ytd-button-renderer yt-button-shape button,
+html.gt-enabled ytd-notification-topbar-button-renderer button {
+  background: var(--gt-glass-pill-bg) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: var(--gt-radius-pill) !important;
+}
+
+html.gt-enabled #end.ytd-masthead {
+  padding-right: 2px !important;
+}
+
+/* Page manager offsets so content breathes cleanly below topbar & beside glass rail */
+html.gt-enabled #page-manager.ytd-app {
+  margin-top: 82px !important;
+  margin-left: calc(var(--gt-rail-width) + 30px) !important;
+  margin-right: 24px !important;
+  padding-bottom: 56px !important;
+}
+
+html.gt-enabled.gt-rail-compact #page-manager.ytd-app,
+html.gt-enabled.gt-route-watch #page-manager.ytd-app {
+  margin-left: calc(var(--gt-rail-compact-width) + 28px) !important;
+}
+
+/* Liquid Glass Category Rail (#gt-rail) */
+#gt-rail {
+  position: fixed;
+  top: 82px;
+  left: 18px;
+  bottom: 18px;
+  width: var(--gt-rail-width);
+  z-index: 2100;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 10px;
+  border-radius: 26px;
+  border: 1px solid transparent;
+  color: var(--gt-text-primary);
+  font-family: var(--gt-font-sans);
+  font-size: 14px;
+  box-sizing: border-box;
+  overflow: visible;
+  overscroll-behavior: contain;
+}
+
+.gt-rail-pane {
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  border: 1px solid var(--gt-glass-border);
+  background: var(--gt-glass-chrome-bg);
+  backdrop-filter: var(--gt-refraction, var(--gt-glass-blur));
+  box-shadow: var(--gt-glass-specular), var(--gt-glass-shadow);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.gt-rail-pane::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(150% 270px at 0 0, rgb(89 164 255 / 17%), transparent 90%);
+}
+
+html:not(.gt-enabled) #gt-rail,
+html:not(.gt-enabled) #gt-rail-tooltip,
+html:not(.gt-enabled) #gt-hero,
+html:not(.gt-enabled) #gt-hero-glow,
+html:not(.gt-enabled) #gt-shelf-header,
+html:not(.gt-enabled) #gt-feedback-popover,
+html:not(.gt-enabled) #gt-ambient-popover,
+html:not(.gt-enabled) #gt-ambient-stage {
+  display: none !important;
+}
+
+html.gt-rail-compact #gt-rail,
+html.gt-route-watch #gt-rail {
+  width: var(--gt-rail-compact-width);
+  padding: 14px 8px;
+}
+
+.gt-rail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px 14px;
+  gap: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 12px;
+}
+
+.gt-rail-brand-wrap {
+  opacity: var(--gt-label-visibility, 1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.gt-rail-brand-mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: linear-gradient(
+    140deg,
+    var(--gt-accent-hover) 0%,
+    var(--gt-accent) 55%,
+    #0b6ddb 100%
+  );
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 4px 12px var(--gt-accent-glow);
+}
+
+.gt-brand-svg {
+  width: 16px;
+  height: 16px;
+}
+
+html.gt-rail-compact .gt-rail-header,
+html.gt-route-watch .gt-rail-header {
+  justify-content: center;
+  padding: 4px 0 12px;
+}
+
+.gt-rail-brand {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--gt-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html.gt-rail-compact .gt-rail-brand-wrap,
+html.gt-route-watch .gt-rail-brand-wrap {
+  display: none;
+}
+
+.gt-rail-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+
+.gt-rail-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.gt-rail-btn,
+.gt-icon-btn {
+  position: relative;
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--gt-text-secondary);
+  font-family: var(--gt-font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.25;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 12px;
+  border-radius: var(--gt-radius-pill);
+  cursor: pointer;
+  text-align: left;
+  text-decoration: none;
+  box-sizing: border-box;
+  touch-action: manipulation;
+  transition:
+    background-color 160ms var(--gt-ease-spring),
+    border-color 160ms var(--gt-ease-spring),
+    color 160ms var(--gt-ease-spring),
+    transform var(--gt-release);
+}
+
+.gt-icon-btn {
+  width: 34px;
+  min-height: 34px;
+  padding: 0;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--gt-text-primary);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.gt-rail-btn:hover,
+.gt-icon-btn:hover {
+  background: var(--gt-glass-pill-bg);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: var(--gt-text-primary);
+}
+
+.gt-rail-btn:active,
+.gt-icon-btn:active,
+.gt-hero-cta:active,
+.gt-hero-nav-btn:active {
+  transition-duration: var(--gt-duration-press);
+  transition-timing-function: ease-out;
+  transform: scale(0.97);
+}
+
+.gt-rail-btn[aria-current="page"] {
+  background: var(--gt-glass-accent);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: var(--gt-accent-contrast);
+  font-weight: 600;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 4px rgb(0 53 140 / 25%), 0 5px 14px rgb(7 96 207 / 25%);
+}
+
+#gt-ambient-trigger[aria-pressed="true"],
+#gt-ambient-trigger[aria-expanded="true"],
+#gt-feedback-trigger[aria-expanded="true"] {
+  color: var(--gt-text-primary);
+  background: rgba(10, 132, 255, 0.16);
+  border-color: rgba(10, 132, 255, 0.38);
+}
+
+#gt-ambient-trigger[aria-pressed="true"] .gt-rail-svg,
+#gt-ambient-trigger[aria-expanded="true"] .gt-rail-svg,
+#gt-feedback-trigger[aria-expanded="true"] .gt-rail-svg {
+  color: var(--gt-accent);
+}
+
+.gt-rail-btn:focus-visible,
+.gt-icon-btn:focus-visible,
+.gt-hero-cta:focus-visible,
+.gt-hero-nav-btn:focus-visible,
+.gt-hero-dot:focus-visible,
+.gt-feedback-btn:focus-visible {
+  outline: 2px solid var(--gt-accent);
+  outline-offset: 2px;
+}
+
+.gt-rail-nav .gt-rail-btn:focus-visible {
+  outline: 2px solid #a5d7ff;
+  outline-offset: -3px;
+}
+
+.gt-rail-svg {
+  transition: transform 230ms var(--gt-ease-spring);
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+html.gt-rail-compact .gt-rail-header .gt-rail-svg,
+html.gt-route-watch .gt-rail-header .gt-rail-svg {
+  transform: rotate(180deg);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .gt-rail-btn:hover .gt-rail-svg { transform: translateY(-1px) scale(1.07); }
+  #gt-ambient-trigger[aria-expanded="true"] .gt-rail-svg { transform: rotate(45deg); }
+}
+
+.gt-rail-label {
+  text-shadow: var(--gt-glass-text-shadow);
+  opacity: var(--gt-label-visibility, 1);
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html.gt-rail-compact .gt-rail-label,
+html.gt-route-watch .gt-rail-label {
+  display: none;
+}
+
+html.gt-rail-compact .gt-rail-btn,
+html.gt-route-watch .gt-rail-btn {
+  justify-content: center;
+  padding: 9px;
+}
+
+/* Rail tooltip: JS places it on body so the scrollable nav never clips it */
+#gt-rail-tooltip {
+  position: fixed;
+  z-index: 2600;
+  padding: 6px 12px;
+  border-radius: var(--gt-radius-pill);
+  border: 1px solid var(--gt-glass-border);
+  background: var(--gt-glass-popover-bg);
+  backdrop-filter: var(--gt-glass-blur);
+  -webkit-backdrop-filter: var(--gt-glass-blur);
+  box-shadow: var(--gt-glass-shadow);
+  color: var(--gt-text-primary);
+  font-family: var(--gt-font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: gt-tooltip-in 140ms var(--gt-ease-out);
+}
+
+#gt-rail-tooltip[hidden] {
+  display: none !important;
+}
+
+@keyframes gt-tooltip-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.gt-rail-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 12px;
+  margin-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Watch Mode forces the compact rail, so the toggle would do nothing */
+html.gt-route-watch #gt-collapse-trigger {
+  display: none !important;
+}
+
+/* An empty header above the watch rail reads as a stray divider */
+html.gt-route-watch .gt-rail-header {
+  display: none;
+}
+
+/* Category Chip Bar (Horizontal Glass Pills - override stock bright white selected chip) */
+html.gt-enabled ytd-feed-filter-chip-bar-renderer,
+html.gt-enabled ytd-feed-filter-chip-bar-renderer #chips-wrapper.ytd-feed-filter-chip-bar-renderer {
+  background: transparent !important;
+  border: none !important;
+}
+
+html.gt-enabled ytd-feed-filter-chip-bar-renderer {
+  width: 100% !important;
+  max-width: 1560px !important;
+  overflow-x: auto !important;
+  scrollbar-width: none;
+  box-sizing: border-box !important;
+}
+
+html.gt-enabled ytd-feed-filter-chip-bar-renderer::-webkit-scrollbar {
+  display: none;
+}
+
+html.gt-enabled ytd-feed-filter-chip-bar-renderer #chips-wrapper.ytd-feed-filter-chip-bar-renderer {
+  padding: 0 0 20px !important;
+  position: static !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+html.gt-enabled ytd-feed-filter-chip-bar-renderer #left-arrow,
+html.gt-enabled ytd-feed-filter-chip-bar-renderer #right-arrow {
+  background: linear-gradient(90deg, transparent, var(--gt-bg-canvas) 65%) !important;
+}
+
+html.gt-enabled ytd-feed-filter-chip-bar-renderer #left-arrow-button,
+html.gt-enabled ytd-feed-filter-chip-bar-renderer #right-arrow-button {
+  background: var(--gt-glass-pill-bg) !important;
+  border: 1px solid var(--gt-glass-border) !important;
+  border-radius: var(--gt-radius-pill) !important;
+  backdrop-filter: var(--gt-glass-blur);
+  -webkit-backdrop-filter: var(--gt-glass-blur);
+}
+
+html.gt-enabled yt-chip-cloud-chip-renderer,
+html.gt-enabled yt-chip-cloud-chip-renderer #chip-container.yt-chip-cloud-chip-renderer,
+html.gt-enabled yt-chip-cloud-chip-renderer .ytChipShapeChip {
+  border-radius: var(--gt-radius-pill) !important;
+  background: var(--gt-glass-pill-bg) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: var(--gt-text-primary) !important;
+  touch-action: manipulation;
+  transition: transform var(--gt-duration-press) ease-out, background-color 160ms ease, border-color 160ms ease !important;
+}
+
+html.gt-enabled yt-chip-cloud-chip-renderer:not([selected]):hover .ytChipShapeChip,
+html.gt-enabled yt-chip-cloud-chip-renderer:not([selected]):hover {
+  background: var(--gt-glass-pill-hover) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+html.gt-enabled yt-chip-cloud-chip-renderer[selected],
+html.gt-enabled yt-chip-cloud-chip-renderer[selected] #chip-container.yt-chip-cloud-chip-renderer,
+html.gt-enabled yt-chip-cloud-chip-renderer .ytChipShapeActive {
+  background: var(--gt-accent) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  color: var(--gt-accent-contrast) !important;
+  box-shadow: 0 6px 18px var(--gt-accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* History, Playlists and Liked render their filters with yt-chip-shape instead of the topic
+   cloud, so the stock bright white selected chip survived the rules above. */
+html.gt-enabled ytd-feed-filter-chip-bar-renderer yt-chip-shape,
+html.gt-enabled ytd-feed-filter-chip-bar-renderer .ytChipShapeChip,
+html.gt-enabled yt-page-header-renderer yt-chip-shape,
+html.gt-enabled yt-page-header-renderer .ytChipShapeChip {
+  border-radius: var(--gt-radius-pill) !important;
+  background: var(--gt-glass-pill-bg) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: var(--gt-text-primary) !important;
+  touch-action: manipulation;
+  transition: transform var(--gt-duration-press) ease-out, background-color 160ms ease !important;
+}
+
+html.gt-enabled ytd-feed-filter-chip-bar-renderer yt-chip-shape[selected],
+html.gt-enabled ytd-feed-filter-chip-bar-renderer yt-chip-shape[selected] .ytChipShapeChip,
+html.gt-enabled ytd-feed-filter-chip-bar-renderer .ytChipShapeActive,
+html.gt-enabled yt-page-header-renderer yt-chip-shape[selected],
+html.gt-enabled yt-page-header-renderer .ytChipShapeActive {
+  background: var(--gt-accent) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  color: var(--gt-accent-contrast) !important;
+  box-shadow: 0 6px 18px var(--gt-accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* OTT Hero Spotlight Carousel (#gt-hero + optional ambient backlight) */
+/* Shared banner height: the cap has to be high enough for the 24/9 ratio to survive. */
+html.gt-enabled {
+  --gt-hero-height: 440px;
+}
+
+/* Collapsed in flow by a matching negative margin so the plate can spill past the card. */
+#gt-hero-glow {
+  position: relative;
+  width: 100%;
+  max-width: 1560px;
+  height: 1px;
+  margin: 0 auto -1px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#gt-hero-glow::before {
+  content: "";
+  position: absolute;
+  top: -26px;
+  left: -12px;
+  right: -12px;
+  height: clamp(270px, calc((100vw - var(--gt-rail-width) - 54px) * 0.375), var(--gt-hero-height));
+  background-image: var(--gt-glow-image, none);
+  background-size: cover;
+  background-position: center;
+  filter: blur(60px) saturate(1.4);
+  opacity: 0.38;
+  border-radius: 32px;
+}
+
+#gt-hero-glow[hidden],
+html:not(.gt-ambient-light) #gt-hero-glow {
+  display: none !important;
+}
+
+#gt-hero {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1560px;
+  min-height: 270px;
+  max-height: var(--gt-hero-height);
+  aspect-ratio: 24 / 9;
+  margin: 4px auto 22px;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1px solid var(--gt-glass-border);
+  background: radial-gradient(ellipse at 80% 10%, #164876, var(--gt-bg-elevated) 80%);
+  box-shadow: var(--gt-glass-shadow);
+  display: flex;
+  align-items: flex-end;
+  color: var(--gt-text-primary);
+  font-family: var(--gt-font-sans);
+  box-sizing: border-box;
+  animation: gt-hero-in 400ms var(--gt-ease-out);
+}
+
+/* Hairline inner ring keeps the banner edge crisp over bright artwork */
+#gt-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+@keyframes gt-hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+#gt-hero[hidden] {
+  display: none !important;
+}
+
+.gt-hero-backdrop,
+.gt-retiring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+  filter: brightness(0.96) saturate(1.12);
+  transition: transform 550ms var(--gt-ease-spring);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #gt-hero:hover :is(.gt-hero-backdrop, .gt-retiring) { transform: scale(1.025); }
+}
+
+.gt-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(95deg, rgba(7, 8, 11, 0.9) 0%, rgba(7, 8, 11, 0.62) 44%, rgba(7, 8, 11, 0.1) 100%),
+    linear-gradient(0deg, rgba(7, 8, 11, 0.92) 0%, rgba(7, 8, 11, 0.3) 46%, transparent 100%);
+}
+
+.gt-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  min-width: 0;
+  padding: 24px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.gt-hero-badge {
+  box-shadow: var(--gt-glass-specular);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: var(--gt-radius-pill);
+  background: var(--gt-glass-pill-bg);
+  border: 1px solid var(--gt-glass-border);
+  backdrop-filter: var(--gt-glass-blur);
+  -webkit-backdrop-filter: var(--gt-glass-blur);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--gt-text-primary);
+}
+
+/* Small accent dot gives the badge identity without extra words */
+.gt-hero-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gt-accent);
+  box-shadow: 0 0 10px var(--gt-accent-glow);
+}
+
+.gt-hero-meta {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gt-text-secondary);
+}
+
+/* Channel line hidden when the feed card exposes none */
+.gt-hero-meta[hidden],
+.gt-hero-cta[hidden],
+.gt-amb-sliders[hidden] {
+  display: none;
+}
+
+.gt-hero-title {
+  margin: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: clamp(24px, 2.55vw, 40px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  color: var(--gt-text-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.gt-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.gt-hero-cta {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--gt-radius-pill);
+  background: var(--gt-glass-accent);
+  color: var(--gt-accent-contrast);
+  font-family: var(--gt-font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 11px 22px;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  touch-action: manipulation;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 10px 28px var(--gt-accent-glow);
+  transition:
+    background-color 160ms ease,
+    box-shadow 200ms ease,
+    transform var(--gt-release);
+}
+
+.gt-hero-cta:hover {
+  background: linear-gradient(165deg, #238cf5, #096bd6 60%, #0356bc);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 14px 34px var(--gt-accent-glow);
+}
+
+.gt-hero-cta--secondary {
+  background: var(--gt-glass-chrome-bg);
+  text-shadow: var(--gt-glass-text-shadow);
+  border: 1px solid var(--gt-glass-border);
+  color: var(--gt-text-primary);
+  box-shadow: var(--gt-glass-specular);
+  backdrop-filter: var(--gt-refraction, var(--gt-glass-blur));
+}
+
+.gt-hero-cta:hover:active { transform: scale(0.97); }
+
+.gt-hero-cta--secondary:hover {
+  box-shadow: var(--gt-glass-specular);
+  background: var(--gt-glass-pill-hover);
+}
+
+.gt-cta-svg {
+  width: 15px;
+  height: 15px;
+}
+
+.gt-hero-controls {
+  position: absolute;
+  right: 28px;
+  bottom: 28px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  box-shadow: var(--gt-glass-specular), var(--gt-glass-shadow);
+  padding: 5px 6px;
+  border-radius: var(--gt-radius-pill);
+  border: 1px solid var(--gt-glass-border);
+  background: var(--gt-glass-chrome-bg);
+  backdrop-filter: var(--gt-refraction, var(--gt-glass-blur));
+}
+
+.gt-hero-nav-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--gt-text-primary);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 160ms ease,
+    transform var(--gt-release);
+}
+
+.gt-hero-nav-btn:hover {
+  background: var(--gt-glass-pill-hover);
+}
+
+.gt-hero-nav-svg {
+  width: 16px;
+  height: 16px;
+}
+
+.gt-hero-dots {
+  position: relative;
+  display: flex;
+  align-items: center;
+  --gt-dot-step: 24px;
+}
+
+.gt-hero-dot {
+  appearance: none;
+  border: 0;
+  position: relative;
+  width: var(--gt-dot-step);
+  height: 32px;
+  padding: 0;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.gt-hero-dot::after,
+.gt-hero-dots::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 3px);
+  height: 6px;
+  border-radius: var(--gt-radius-pill);
+  pointer-events: none;
+}
+
+.gt-hero-dot::after {
+  width: 6px;
+  left: calc(50% - 3px);
+  background: rgb(255 255 255 / 52%);
+  transition: transform 150ms var(--gt-ease-out);
+}
+
+.gt-hero-dot:hover::after { transform: scale(1.35); }
+
+/* A single moving lens keeps the hit targets still as the selection changes. */
+.gt-hero-dots::after {
+  width: 18px;
+  left: calc(var(--gt-dot-step) / 2 - 9px);
+  background: var(--gt-glass-switch);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 50%), 0 0 10px var(--gt-accent-glow);
+  transform: translateX(calc(var(--gt-slide, 0) * var(--gt-dot-step)));
+}
+
+/* A single featured video has nothing to page through */
+#gt-hero.gt-hero-single .gt-hero-controls {
+  display: none;
+}
+
+/* OTT Section Title above grid - full width overrides ytd-rich-grid-renderer centering */
+#gt-shelf-header {
+  width: 100%;
+  max-width: 1560px;
+  margin: 0 auto 16px;
+  padding: 0 2px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--gt-font-sans);
+}
+
+#gt-shelf-header[hidden] {
+  display: none !important;
+}
+
+.gt-shelf-title {
+  position: relative;
+  margin: 0;
+  padding-left: 14px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  color: var(--gt-text-primary);
+}
+
+/* Accent tick anchors the section header to the rail's active language */
+.gt-shelf-title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 18px;
+  border-radius: var(--gt-radius-pill);
+  background: linear-gradient(180deg, var(--gt-accent-hover), var(--gt-accent));
+  box-shadow: 0 0 12px var(--gt-accent-glow);
+}
+
+.gt-shelf-sub {
+  font-size: 13px;
+  color: var(--gt-text-muted);
+  white-space: nowrap;
+}
+
+/* Hide duplicated hero source item cleanly so it is not repeated in row 1 */
+html.gt-enabled ytd-rich-item-renderer[data-gt-hero-source="true"] {
+  display: none !important;
+}
+
+/* Responsive CSS Grid for Home & Subscription Feeds (calm max 4 columns on desktop) */
+html.gt-enabled ytd-rich-grid-renderer #contents.ytd-rich-grid-renderer {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)) !important;
+  gap: 22px !important;
+  width: 100% !important;
+  max-width: 1560px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+
+html.gt-enabled ytd-rich-grid-row,
+html.gt-enabled ytd-rich-grid-row #contents.ytd-rich-grid-row {
+  display: contents !important;
+}
+
+/* Feed tab bars, shelves and spinners land in #contents too. As plain grid items they took
+   the first cell and left a dead column, so anything that is not a video cell spans the row. */
+html.gt-enabled ytd-rich-grid-renderer #contents.ytd-rich-grid-renderer > :not(ytd-rich-item-renderer):not(ytd-rich-grid-row),
+html.gt-enabled ytd-rich-grid-row > :not(ytd-rich-item-renderer) {
+  grid-column: 1 / -1;
+}
+
+/* Ad slots and empty placeholders render as a blank column */
+html.gt-enabled ytd-rich-grid-renderer ytd-ad-slot-renderer,
+html.gt-enabled ytd-rich-item-renderer:has(ytd-ad-slot-renderer),
+html.gt-enabled ytd-rich-item-renderer:not(:has(a[href])) {
+  display: none !important;
+}
+
+/* The playlist side panel stretched to the full list height and left a tall empty card */
+html.gt-enabled ytd-browse[page-subtype="playlist"] #secondary,
+html.gt-enabled ytd-playlist-header-renderer {
+  align-self: start;
+  height: fit-content;
+}
+
+/* Playlist actions keep the stock white filled pill, which fights the accent CTAs */
+html.gt-enabled ytd-playlist-header-renderer .yt-spec-button-shape-next--filled,
+html.gt-enabled ytd-playlist-header-renderer yt-button-view-model button.yt-spec-button-shape-next--filled {
+  --yt-spec-inverted-background: var(--gt-accent);
+  --yt-spec-text-primary-inverse: #ffffff;
+  --yt-spec-mono-filled-hover: var(--gt-accent-hover);
+  background: var(--gt-accent) !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+  color: var(--gt-accent-contrast) !important;
+  border-radius: var(--gt-radius-pill) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 10px 28px rgba(10, 132, 255, 0.35);
+}
+
+html.gt-enabled ytd-playlist-header-renderer .yt-spec-button-shape-next--tonal,
+html.gt-enabled ytd-playlist-header-renderer yt-button-view-model button.yt-spec-button-shape-next--tonal {
+  background: var(--gt-glass-pill-bg) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: var(--gt-text-primary) !important;
+  border-radius: var(--gt-radius-pill) !important;
+}
+
+/* Uniform OTT Glass Card framing + off-screen virtualization across feeds, search, and channels */
+html.gt-enabled ytd-rich-item-renderer,
+html.gt-enabled ytd-grid-video-renderer,
+html.gt-enabled ytd-video-renderer,
+html.gt-enabled ytd-ad-slot-renderer {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 10px 10px 12px !important;
+  box-sizing: border-box !important;
+  border-radius: var(--gt-radius-card) !important;
+  background: var(--gt-bg-card) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 1px 2px rgba(0, 0, 0, 0.3);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px auto 260px;
+  min-width: 0 !important;
+  transition: transform var(--gt-duration-ui) var(--gt-ease-spring) !important;
+}
+
+/* Portrait ad creatives leave the slot background showing as grey bars beside the image */
+html.gt-enabled ytd-ad-slot-renderer ytd-thumbnail,
+html.gt-enabled ytd-ad-slot-renderer yt-thumbnail-view-model {
+  background: transparent !important;
+}
+
+html.gt-enabled ytd-video-renderer,
+html.gt-enabled ytd-ad-slot-renderer {
+  margin-bottom: 14px !important;
+}
+
+@media (hover: hover) {
+  html.gt-enabled ytd-rich-item-renderer:hover,
+  html.gt-enabled ytd-grid-video-renderer:hover,
+  html.gt-enabled ytd-video-renderer:hover {
+    transform: translateY(-3px);
+    transform-origin: bottom center;
+    background: var(--gt-bg-card-hover) !important;
+    border-color: var(--gt-glass-border-strong) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 0 0 1px rgba(10, 132, 255, 0.28),
+      0 18px 36px rgba(0, 0, 0, 0.44);
+  }
+
+  html.gt-enabled ytd-rich-item-renderer:active,
+  html.gt-enabled ytd-grid-video-renderer:active,
+  html.gt-enabled ytd-video-renderer:active {
+    transform: scale(0.985);
+  }
+}
+
+/* Calm card resting state: reveal noisy 3-dot overflow menu only on hover/focus.
+   Covers both the legacy dashed BEM names and the current camelCase lockup DOM. */
+@media (hover: hover) and (pointer: fine) {
+  html.gt-enabled ytd-rich-item-renderer #menu.ytd-rich-grid-media,
+  html.gt-enabled ytd-rich-item-renderer .yt-lockup-metadata-view-model__menu-button,
+  html.gt-enabled ytd-rich-item-renderer .ytLockupMetadataViewModelMenuButton button {
+    opacity: 0;
+    transition: opacity 160ms ease;
+  }
+
+  html.gt-enabled ytd-rich-item-renderer:hover #menu.ytd-rich-grid-media,
+  html.gt-enabled ytd-rich-item-renderer:focus-within #menu.ytd-rich-grid-media,
+  html.gt-enabled ytd-rich-item-renderer:hover .yt-lockup-metadata-view-model__menu-button,
+  html.gt-enabled ytd-rich-item-renderer:focus-within .yt-lockup-metadata-view-model__menu-button,
+  html.gt-enabled ytd-rich-item-renderer:hover .ytLockupMetadataViewModelMenuButton button,
+  html.gt-enabled ytd-rich-item-renderer:focus-within .ytLockupMetadataViewModelMenuButton button {
+    opacity: 1;
+  }
+}
+
+/* Strip mismatched grey backgrounds inside Mix / Collection lockups */
+html.gt-enabled ytd-rich-item-renderer yt-lockup-view-model,
+html.gt-enabled ytd-rich-item-renderer .yt-lockup-view-model,
+html.gt-enabled ytd-rich-item-renderer yt-collections-stack,
+html.gt-enabled ytd-rich-item-renderer .yt-collections-stack--stacked-collections {
+  background: transparent !important;
+}
+
+/* Mix cards stack two offset layers behind the artwork. They are absolutely positioned, so
+   on the variants where the thumbnail is not positioned they painted over it and left a
+   flat colour band across the top of the image. Pin the order explicitly. */
+html.gt-enabled yt-collections-stack [class*="ytCollectionsStackCollectionStack"] {
+  z-index: 0 !important;
+}
+
+html.gt-enabled yt-collections-stack yt-thumbnail-view-model,
+html.gt-enabled yt-collections-stack ytd-thumbnail {
+  position: relative;
+  z-index: 1 !important;
+}
+
+/* The deck peek above the artwork belongs to the card, so do not clip it away */
+html.gt-enabled a.ytLockupViewModelContentImage:has(yt-collections-stack),
+html.gt-enabled .yt-lockup-view-model__content-image:has(yt-collections-stack) {
+  overflow: visible !important;
+}
+
+/* Concentric 16:9 Thumbnails inside 18px cards */
+html.gt-enabled ytd-thumbnail,
+html.gt-enabled yt-thumbnail-view-model,
+html.gt-enabled a#thumbnail.ytd-thumbnail,
+html.gt-enabled a.ytLockupViewModelContentImage,
+html.gt-enabled .yt-lockup-view-model__content-image {
+  border-radius: var(--gt-radius-thumb) !important;
+  overflow: hidden !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34);
+}
+
+/* Gentle thumbnail zoom while the card is hovered */
+html.gt-enabled ytd-thumbnail img,
+html.gt-enabled .ytThumbnailViewModelImage {
+  transform-origin: center center;
+  transition: transform var(--gt-duration-ui) var(--gt-ease-spring) !important;
+}
+
+@media (hover: hover) {
+  html.gt-enabled ytd-rich-item-renderer:hover ytd-thumbnail img,
+  html.gt-enabled ytd-rich-item-renderer:hover .ytThumbnailViewModelImage,
+  html.gt-enabled ytd-grid-video-renderer:hover ytd-thumbnail img,
+  html.gt-enabled ytd-grid-video-renderer:hover .ytThumbnailViewModelImage {
+    transform: scale(1.035);
+  }
+}
+
+html.gt-enabled #progress.ytd-thumbnail-overlay-resume-playback-renderer,
+html.gt-enabled ytd-thumbnail #progress {
+  background-color: var(--gt-accent) !important;
+}
+
+/* Native YouTube text surfaces opt into the bundled typeface */
+html.gt-enabled yt-formatted-string,
+html.gt-enabled #video-title,
+html.gt-enabled .yt-lockup-metadata-view-model__title,
+html.gt-enabled .yt-core-attributed-string,
+html.gt-enabled .ytChipShapeChip,
+html.gt-enabled ytd-watch-metadata h1,
+html.gt-enabled yt-searchbox input,
+html.gt-enabled ytd-searchbox input {
+  font-family: var(--gt-font-sans) !important;
+}
+
+html.gt-enabled #video-title.ytd-video-renderer,
+html.gt-enabled #video-title.ytd-rich-grid-media,
+html.gt-enabled .yt-lockup-metadata-view-model__title,
+html.gt-enabled h3.ytLockupMetadataViewModelHeadingReset,
+html.gt-enabled h3.ytLockupMetadataViewModelHeadingReset a {
+  color: var(--gt-text-primary) !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+}
+
+html.gt-enabled #metadata-line.ytd-video-meta-block,
+html.gt-enabled ytd-channel-name,
+html.gt-enabled .yt-content-metadata-view-model__metadata-text,
+html.gt-enabled .ytLockupMetadataViewModelMetadata {
+  color: var(--gt-text-secondary) !important;
+}
+
+/* Cinema Watch Mode framing + Full-Canvas Ambient Light */
+html.gt-enabled.gt-route-watch.gt-ambient-light {
+  --yt-spec-base-background: transparent !important;
+  --yt-spec-general-background-a: transparent !important;
+  --yt-spec-raised-background: rgba(18, 21, 30, 0.56) !important;
+}
+
+html.gt-enabled.gt-route-watch.gt-ambient-light body,
+html.gt-enabled.gt-route-watch.gt-ambient-light ytd-app,
+html.gt-enabled.gt-route-watch.gt-ambient-light #content.ytd-app,
+html.gt-enabled.gt-route-watch.gt-ambient-light ytd-page-manager,
+html.gt-enabled.gt-route-watch.gt-ambient-light #page-manager.ytd-app,
+html.gt-enabled.gt-route-watch.gt-ambient-light ytd-watch-flexy,
+html.gt-enabled.gt-route-watch.gt-ambient-light #columns.ytd-watch-flexy,
+html.gt-enabled.gt-route-watch.gt-ambient-light #primary.ytd-watch-flexy,
+html.gt-enabled.gt-route-watch.gt-ambient-light #full-bleed-container.ytd-watch-flexy {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+html.gt-enabled.gt-route-watch.gt-ambient-light #cinematics.ytd-watch-flexy {
+  display: none !important;
+}
+
+html.gt-enabled.gt-route-watch ytd-app {
+  position: relative;
+  z-index: 1;
+}
+
+html.gt-enabled.gt-route-watch ytd-watch-flexy {
+  padding-top: 8px !important;
+}
+
+html.gt-enabled.gt-route-watch #page-manager.ytd-app {
+  position: relative;
+  z-index: 1;
+}
+
+#gt-ambient-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  /* Radial base blends the glow into the canvas on very wide viewports */
+  background: radial-gradient(
+    120% 100% at 50% 46%,
+    rgba(7, 8, 11, 0) 0%,
+    rgba(7, 8, 11, 0.42) 58%,
+    var(--gt-bg-canvas) 100%
+  );
+}
+
+#gt-ambient-stage[hidden],
+html:not(.gt-ambient-light) #gt-ambient-stage,
+html:not(.gt-route-watch) #gt-ambient-stage {
+  display: none !important;
+}
+
+/* GPU blur on a small canvas: small 320x180 CSS box scaled across full viewport */
+#gt-ambient-canvas {
+  position: absolute;
+  top: calc(46vh - 90px);
+  left: calc(50vw - 160px);
+  width: 320px;
+  height: 180px;
+  transform-origin: center center;
+  transform: scale(calc(var(--gt-ambient-spread, 2.6) * 2.4));
+  filter: blur(calc(var(--gt-ambient-blur, 40px) * 0.34)) saturate(1.75) brightness(1.16);
+  opacity: var(--gt-ambient-opacity, 0.9);
+  will-change: transform, opacity;
+}
+
+.gt-ambient-vignette {
+  position: absolute;
+  inset: 0;
+  /* Softly grounds the glow; transparent center keeps sampled colors readable */
+  background: radial-gradient(
+    115% 105% at 50% 46%,
+    rgba(7, 8, 11, 0.12) 32%,
+    rgba(7, 8, 11, 0.4) 68%,
+    rgba(7, 8, 11, 0.75) 100%
+  );
+}
+
+html.gt-enabled.gt-route-watch #movie_player {
+  position: relative;
+  z-index: 1;
+  border-radius: var(--gt-radius-card) !important;
+  overflow: hidden !important;
+  box-shadow: 0 0 0 1px var(--gt-glass-border), 0 24px 65px rgb(0 0 0 / 52%);
+}
+
+html.gt-enabled.gt-route-watch #below.ytd-watch-flexy {
+  margin-top: 14px !important;
+}
+
+/* The glow is full-canvas, so it also sat behind the comment text. Fade it out below the
+   player to keep the threads readable. */
+html.gt-enabled.gt-route-watch.gt-ambient-light #below.ytd-watch-flexy {
+  background: linear-gradient(
+    180deg,
+    rgba(7, 8, 11, 0.48) 0px,
+    rgba(7, 8, 11, 0.62) 140px,
+    rgba(7, 8, 11, 0.76) 420px
+  ) !important;
+}
+
+html.gt-enabled.gt-route-watch #description.ytd-watch-metadata {
+  border-radius: var(--gt-radius-panel) !important;
+  background: var(--gt-glass-chrome-bg) !important;
+  backdrop-filter: var(--gt-glass-blur) !important;
+  -webkit-backdrop-filter: var(--gt-glass-blur) !important;
+  border: 1px solid var(--gt-glass-border) !important;
+}
+
+html.gt-enabled.gt-route-watch #actions.ytd-watch-metadata button.yt-spec-button-shape-next--tonal,
+html.gt-enabled.gt-route-watch #actions.ytd-watch-metadata button.ytSpecButtonShapeNextTonal,
+html.gt-enabled.gt-route-watch #actions.ytd-watch-metadata yt-button-view-model button,
+html.gt-enabled.gt-route-watch #actions.ytd-watch-metadata ytd-segmented-like-dislike-button-renderer button {
+  background: var(--gt-glass-pill-bg) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: var(--gt-text-primary) !important;
+  transition: background-color 160ms ease, border-color 160ms ease !important;
+}
+
+html.gt-enabled.gt-route-watch #actions.ytd-watch-metadata button.yt-spec-button-shape-next--tonal:hover,
+html.gt-enabled.gt-route-watch #actions.ytd-watch-metadata button.ytSpecButtonShapeNextTonal:hover,
+html.gt-enabled.gt-route-watch #actions.ytd-watch-metadata yt-button-view-model button:hover,
+html.gt-enabled.gt-route-watch #actions.ytd-watch-metadata ytd-segmented-like-dislike-button-renderer button:hover {
+  background: var(--gt-glass-pill-hover) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+}
+
+html.gt-enabled.gt-route-watch #subscribe-button,
+html.gt-enabled.gt-route-watch ytd-subscribe-button-renderer {
+  --yt-spec-inverted-background: var(--gt-accent) !important;
+  --yt-spec-text-primary-inverse: #ffffff !important;
+  --yt-spec-mono-filled-hover: var(--gt-accent-hover) !important;
+}
+
+html.gt-enabled.gt-route-watch #subscribe-button button.yt-spec-button-shape-next--filled,
+html.gt-enabled.gt-route-watch ytd-subscribe-button-renderer button.yt-spec-button-shape-next--filled,
+html.gt-enabled.gt-route-watch #subscribe-button button.ytSpecButtonShapeNextFilled,
+html.gt-enabled.gt-route-watch ytd-subscribe-button-renderer button.ytSpecButtonShapeNextFilled {
+  background: linear-gradient(180deg, var(--gt-accent-hover) 0%, var(--gt-accent) 100%) !important;
+  color: var(--gt-accent-contrast) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 6px 18px var(--gt-accent-glow);
+}
+
+html.gt-enabled.gt-route-watch ytd-playlist-panel-renderer #items.ytd-playlist-panel-renderer {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.24) transparent;
+}
+
+html.gt-enabled.gt-route-watch #secondary.ytd-watch-flexy {
+  background: var(--gt-glass-chrome-bg) !important;
+  backdrop-filter: var(--gt-glass-blur) !important;
+  -webkit-backdrop-filter: var(--gt-glass-blur) !important;
+  border: 1px solid var(--gt-glass-border) !important;
+  border-radius: var(--gt-radius-card) !important;
+  padding: 14px !important;
+  box-shadow: var(--gt-glass-specular), var(--gt-glass-shadow);
+}
+
+html.gt-enabled.gt-route-watch ytd-playlist-panel-renderer #container.ytd-playlist-panel-renderer,
+html.gt-enabled.gt-route-watch ytd-playlist-panel-renderer .header.ytd-playlist-panel-renderer,
+html.gt-enabled.gt-route-watch ytd-playlist-panel-renderer #items.ytd-playlist-panel-renderer {
+  border: none !important;
+  background: transparent !important;
+}
+
+html.gt-enabled.gt-route-watch ytd-playlist-panel-video-renderer[selected] {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-radius: 10px !important;
+}
+
+/* Fullscreen video: YouTube fullscreens <html> and sets ytd-app[fullscreen].
+   Zero out #page-manager margins/padding, hide all Lumen chrome, and strip
+   the player frame so the video fills the viewport cleanly. */
+html.gt-enabled:fullscreen #masthead-container,
+html.gt-enabled:has(:fullscreen) #masthead-container,
+html.gt-enabled:fullscreen #gt-rail,
+html.gt-enabled:fullscreen #gt-rail-tooltip,
+html.gt-enabled:fullscreen #gt-toast,
+html.gt-enabled:fullscreen #gt-feedback-popover,
+html.gt-enabled:fullscreen #gt-ambient-popover,
+html.gt-enabled:fullscreen #gt-ambient-stage,
+html.gt-enabled:fullscreen #gt-hero-glow,
+html.gt-enabled:has(:fullscreen) #gt-rail,
+html.gt-enabled:has(:fullscreen) #gt-rail-tooltip,
+html.gt-enabled:has(:fullscreen) #gt-toast,
+html.gt-enabled:has(:fullscreen) #gt-feedback-popover,
+html.gt-enabled:has(:fullscreen) #gt-ambient-popover,
+html.gt-enabled:has(:fullscreen) #gt-ambient-stage,
+html.gt-enabled:has(:fullscreen) #gt-hero-glow,
+html.gt-enabled ytd-app[fullscreen] ~ #gt-rail {
+  display: none !important;
+}
+
+html.gt-enabled.gt-route-watch:fullscreen,
+html.gt-enabled.gt-route-watch:fullscreen body,
+html.gt-enabled.gt-route-watch:fullscreen ytd-app,
+html.gt-enabled.gt-route-watch:has(:fullscreen),
+html.gt-enabled.gt-route-watch:has(:fullscreen) body,
+html.gt-enabled.gt-route-watch:has(:fullscreen) ytd-app,
+html.gt-enabled.gt-route-watch ytd-app[fullscreen] {
+  background: #000000 !important;
+}
+
+html.gt-enabled.gt-route-watch:fullscreen #page-manager.ytd-app,
+html.gt-enabled.gt-route-watch:has(:fullscreen) #page-manager.ytd-app,
+html.gt-enabled.gt-route-watch ytd-app[fullscreen] #page-manager.ytd-app {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+
+html.gt-enabled.gt-route-watch:fullscreen ytd-watch-flexy,
+html.gt-enabled.gt-route-watch:has(:fullscreen) ytd-watch-flexy,
+html.gt-enabled.gt-route-watch ytd-app[fullscreen] ytd-watch-flexy {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+  max-width: none !important;
+}
+
+html.gt-enabled.gt-route-watch:fullscreen #player-theater-container,
+html.gt-enabled.gt-route-watch:fullscreen #movie_player,
+html.gt-enabled.gt-route-watch:fullscreen ytd-player#ytd-player,
+html.gt-enabled.gt-route-watch:fullscreen #full-bleed-container.ytd-watch-flexy,
+html.gt-enabled.gt-route-watch:has(:fullscreen) #player-theater-container,
+html.gt-enabled.gt-route-watch:has(:fullscreen) #movie_player,
+html.gt-enabled.gt-route-watch:has(:fullscreen) ytd-player#ytd-player,
+html.gt-enabled.gt-route-watch:has(:fullscreen) #full-bleed-container.ytd-watch-flexy,
+html.gt-enabled.gt-route-watch ytd-app[fullscreen] #player-theater-container,
+html.gt-enabled.gt-route-watch ytd-app[fullscreen] #movie_player,
+html.gt-enabled.gt-route-watch ytd-app[fullscreen] ytd-player#ytd-player,
+html.gt-enabled.gt-route-watch ytd-app[fullscreen] #full-bleed-container.ytd-watch-flexy {
+  border-radius: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html.gt-enabled:fullscreen,
+html.gt-enabled:has(:fullscreen) {
+  scrollbar-width: none;
+}
+
+html.gt-enabled:fullscreen::-webkit-scrollbar,
+html.gt-enabled:has(:fullscreen)::-webkit-scrollbar {
+  display: none;
+}
+
+/* Beta User Feedback Popover (anchored bottom-left, explicit px typography) */
+#gt-feedback-popover,
+#gt-ambient-popover {
+  position: fixed;
+  text-shadow: var(--gt-glass-text-shadow);
+  left: calc(var(--gt-rail-width) + 28px);
+  bottom: 24px;
+  width: 326px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  box-sizing: border-box;
+  z-index: 2300;
+  padding: 18px;
+  border-radius: var(--gt-radius-panel);
+  border: 1px solid var(--gt-glass-border);
+  background: var(--gt-glass-popover-bg);
+  backdrop-filter: var(--gt-refraction, var(--gt-glass-blur));
+  box-shadow: var(--gt-glass-specular), var(--gt-glass-shadow);
+  color: var(--gt-text-primary);
+  font-family: var(--gt-font-sans);
+  font-size: 14px;
+  overscroll-behavior: contain;
+  transform-origin: bottom left;
+}
+
+:is(#gt-feedback-popover, #gt-ambient-popover)[inert] {
+  pointer-events: none;
+}
+
+@keyframes gt-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+#gt-feedback-popover[hidden],
+#gt-ambient-popover[hidden] {
+  display: none !important;
+}
+
+html.gt-rail-compact #gt-feedback-popover,
+html.gt-rail-compact #gt-ambient-popover,
+html.gt-route-watch #gt-feedback-popover,
+html.gt-route-watch #gt-ambient-popover {
+  left: calc(var(--gt-rail-compact-width) + 28px);
+}
+
+.gt-amb-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.gt-amb-checkbox {
+  appearance: none;
+  width: 40px;
+  height: 24px;
+  border-radius: var(--gt-radius-pill);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid var(--gt-glass-border);
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 180ms var(--gt-ease-spring);
+}
+
+.gt-amb-checkbox::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  transform: translateX(calc(16px * var(--gt-switch, 0))) scaleX(var(--gt-stretch, 1));
+}
+
+.gt-amb-checkbox:checked {
+  background: var(--gt-glass-switch);
+  border-color: var(--gt-glass-border-strong);
+  box-shadow: 0 0 12px var(--gt-accent-glow);
+}
+
+.gt-amb-checkbox::after {
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.gt-amb-sliders {
+  animation: gt-pop-in 200ms var(--gt-ease-out);
+  transform-origin: center top;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 14px 0 4px;
+}
+
+.gt-amb-slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gt-amb-slider-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gt-text-secondary);
+}
+
+.gt-amb-readout {
+  font-variant-numeric: tabular-nums;
+  color: var(--gt-text-primary);
+}
+
+/* Custom slider track and thumb for a consistent premium feel */
+.gt-amb-range {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  border-radius: var(--gt-radius-pill);
+  background: transparent;
+  --gt-track: linear-gradient(
+    90deg,
+    var(--gt-accent) 0%,
+    var(--gt-accent) var(--gt-range-fill, 50%),
+    rgba(255, 255, 255, 0.14) var(--gt-range-fill, 50%),
+    rgba(255, 255, 255, 0.14) 100%
+  );
+  outline: none;
+  cursor: pointer;
+  accent-color: var(--gt-accent);
+}
+
+.gt-amb-range::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: var(--gt-radius-pill);
+  background: var(--gt-track);
+  box-shadow: inset 0 1px 1px rgb(0 0 0 / 20%);
+}
+
+.gt-amb-range::-webkit-slider-thumb {
+  margin-top: -5.5px;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: none;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.25);
+  transition: transform var(--gt-release);
+}
+
+.gt-amb-range:hover::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+.gt-amb-range:active::-webkit-slider-thumb {
+  transform: scale(1.18);
+}
+
+.gt-amb-checkbox:focus-visible,
+.gt-amb-range:focus-visible {
+  outline: 2px solid var(--gt-accent);
+  outline-offset: 2px;
+}
+
+.gt-fb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.gt-fb-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.gt-fb-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gt-text-secondary);
+  margin: 10px 0 6px;
+}
+
+.gt-fb-sentiments {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.gt-fb-chip {
+  appearance: none;
+  border: 1px solid var(--gt-glass-border);
+  background: var(--gt-glass-pill-bg);
+  color: var(--gt-text-primary);
+  font-family: var(--gt-font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 6px;
+  border-radius: var(--gt-radius-pill);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform var(--gt-release);
+}
+
+.gt-fb-chip:hover {
+  background: var(--gt-glass-pill-hover);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.gt-fb-chip[aria-pressed="true"] {
+  background: var(--gt-accent);
+  border-color: var(--gt-accent);
+  color: var(--gt-accent-contrast);
+}
+
+.gt-fb-chip[aria-pressed="true"]:hover {
+  background: var(--gt-accent-hover);
+  border-color: var(--gt-accent-hover);
+}
+
+.gt-fb-chip:active,
+.gt-feedback-btn:active {
+  transition-duration: var(--gt-duration-press);
+  transition-timing-function: ease-out;
+  transform: scale(0.97);
+}
+
+.gt-fb-input {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: var(--gt-radius-panel);
+  border: 1px solid var(--gt-glass-border);
+  background: rgba(9, 10, 13, 0.72);
+  color: var(--gt-text-primary);
+  font-family: var(--gt-font-sans);
+  font-size: 13px;
+  padding: 10px 12px;
+  resize: vertical;
+  min-height: 68px;
+}
+
+.gt-fb-input:focus-visible,
+.gt-fb-chip:focus-visible {
+  outline: 2px solid var(--gt-accent);
+  outline-offset: 2px;
+}
+
+.gt-fb-input::placeholder {
+  color: var(--gt-text-muted);
+}
+
+.gt-fb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.gt-fb-btn-group {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gt-fb-status {
+  font-size: 12px;
+  color: var(--gt-text-secondary);
+}
+
+.gt-feedback-btn {
+  appearance: none;
+  border: none;
+  border-radius: var(--gt-radius-pill);
+  background: var(--gt-accent);
+  color: var(--gt-accent-contrast);
+  font-family: var(--gt-font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform var(--gt-release);
+}
+
+.gt-feedback-btn:not(.gt-feedback-btn--ghost):hover {
+  background: var(--gt-accent-hover);
+}
+
+.gt-feedback-btn--ghost {
+  background: var(--gt-glass-pill-bg);
+  border: 1px solid var(--gt-glass-border);
+  color: var(--gt-text-primary);
+}
+
+.gt-feedback-btn--ghost:hover {
+  background: var(--gt-glass-pill-hover);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Not scoped to html.gt-enabled: it also confirms switching Glass Mode off. */
+#gt-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  z-index: 3000;
+  width: max-content;
+  max-width: min(440px, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: 12px 18px;
+  border-radius: var(--gt-radius-pill);
+  border: 1px solid var(--gt-glass-border);
+  background: var(--gt-glass-popover-bg);
+  backdrop-filter: var(--gt-glass-blur);
+  -webkit-backdrop-filter: var(--gt-glass-blur);
+  box-shadow: var(--gt-glass-specular), var(--gt-glass-shadow);
+  color: var(--gt-text-primary);
+  font-family: var(--gt-font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+  pointer-events: none;
+  transform: translate(-50%, 0);
+  animation: gt-toast-in 220ms var(--gt-ease-spring);
+}
+
+@keyframes gt-toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (min-width: 768px) and (max-height: 440px) {
+  #gt-rail { overflow-y: auto; scrollbar-width: none; }
+  .gt-rail-nav { flex: none; }
+}
+
+/* Tablet breakpoint (768px - 960px): auto-compact icon rail */
+@media (max-width: 960px) {
+  html.gt-enabled #gt-rail {
+    width: var(--gt-rail-compact-width);
+    padding: 14px 8px;
+  }
+
+  /* The forced compact rail leaves the header empty; drop it instead of showing a dead toggle */
+  html.gt-enabled #gt-rail .gt-rail-header {
+    display: none;
+  }
+
+  html.gt-enabled #gt-rail .gt-rail-label {
+    display: none;
+  }
+
+  html.gt-enabled #gt-rail .gt-rail-btn {
+    justify-content: center;
+    padding: 9px;
+  }
+
+  html.gt-enabled #page-manager.ytd-app {
+    margin-left: calc(var(--gt-rail-compact-width) + 24px) !important;
+  }
+
+  #gt-feedback-popover,
+  #gt-ambient-popover {
+    left: calc(var(--gt-rail-compact-width) + 28px);
+  }
+}
+
+/* Mobile / Narrow viewport (< 768px): Floating bottom glass dock */
+@media (max-width: 767px) {
+  html.gt-enabled #masthead-container.ytd-app {
+    padding: 8px 12px 12px !important;
+  }
+
+  html.gt-enabled ytd-masthead#masthead {
+    padding: 0 12px !important;
+  }
+
+  html.gt-enabled #page-manager.ytd-app,
+  html.gt-enabled.gt-rail-compact #page-manager.ytd-app,
+  html.gt-enabled.gt-route-watch #page-manager.ytd-app {
+    margin-top: 74px !important;
+    margin-left: 12px !important;
+    margin-right: 12px !important;
+    padding-bottom: 96px !important;
+    max-width: calc(100vw - 24px) !important;
+    overflow-x: clip !important;
+  }
+
+  html.gt-enabled ytd-browse,
+  html.gt-enabled ytd-rich-grid-renderer {
+    max-width: 100% !important;
+    overflow-x: clip !important;
+  }
+
+  html.gt-enabled ytd-rich-grid-renderer #contents.ytd-rich-grid-renderer {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 16px !important;
+  }
+
+  html.gt-enabled #gt-rail {
+    top: auto;
+    left: 12px;
+    right: 12px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    width: auto !important;
+    height: 58px;
+    flex-direction: row;
+    align-items: center;
+    gap: 2px;
+    padding: 4px 8px;
+    border-radius: var(--gt-radius-pill);
+    overflow: visible;
+  }
+
+  html.gt-enabled #gt-rail .gt-rail-header {
+    display: none;
+  }
+
+  html.gt-enabled #gt-rail .gt-rail-nav {
+    flex-direction: row;
+    flex: 1;
+    min-width: 0;
+    justify-content: space-between;
+    gap: 2px;
+  }
+
+  html.gt-enabled #gt-rail .gt-rail-footer {
+    flex-direction: row;
+    flex-shrink: 0;
+    padding-top: 0;
+    margin-top: 0;
+    margin-left: 2px;
+    gap: 2px;
+    border-top: none;
+  }
+
+  html.gt-enabled #gt-rail .gt-rail-btn {
+    width: clamp(36px, calc((100vw - 58px) / 7), 44px);
+    min-width: 36px;
+    min-height: 44px;
+    padding: 0;
+    justify-content: center;
+    flex: 0 0 auto;
+  }
+
+  html.gt-enabled #gt-rail .gt-rail-btn:focus-visible {
+    outline-offset: -2px;
+  }
+
+  /* Keep the four primary navigation links and three tools on narrow phones. */
+  html.gt-enabled #gt-rail .gt-rail-btn[data-nav-id="playlists"],
+  html.gt-enabled #gt-rail .gt-rail-btn[data-nav-id="liked"] {
+    display: none;
+  }
+
+  html.gt-enabled #end.ytd-masthead {
+    min-width: 0 !important;
+  }
+
+  html.gt-enabled ytd-masthead :is(#voice-search-button, #buttons > ytd-notification-topbar-button-renderer) {
+    display: none !important;
+  }
+
+  html.gt-enabled ytd-search {
+    margin-inline: 0 !important;
+    padding-inline: 0 !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  html.gt-enabled ytd-video-renderer #dismissible.ytd-video-renderer {
+    flex-direction: column !important;
+    gap: 10px;
+  }
+
+  html.gt-enabled ytd-video-renderer :is(ytd-thumbnail, .text-wrapper) {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    flex: none !important;
+  }
+
+  html.gt-enabled ytd-video-renderer ytd-thumbnail {
+    aspect-ratio: 16 / 9;
+  }
+
+  html.gt-enabled #secondary.ytd-watch-flexy {
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    max-width: 100% !important;
+  }
+
+  html.gt-enabled {
+    --gt-hero-height: 320px;
+  }
+
+  #gt-hero {
+    aspect-ratio: auto;
+    min-height: 290px;
+  }
+
+  .gt-hero-content {
+    padding: 72px 18px 18px;
+    gap: 6px;
+  }
+
+  #gt-hero-glow::before { height: 290px; }
+
+  .gt-hero-controls {
+    top: 14px;
+    right: 14px;
+    bottom: auto;
+  }
+
+  /* Beats the compact/watch popover offset when those classes are still set on mobile */
+  html.gt-enabled #gt-feedback-popover,
+  html.gt-enabled #gt-ambient-popover {
+    left: 12px;
+    bottom: 80px;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 100px);
+  }
+
+  #gt-toast {
+    bottom: 84px;
+  }
+}
+
+/* Small phones: tighten the dock so all 7 icons fit without clipping */
+@media (max-width: 359px) {
+  html.gt-enabled #gt-rail {
+    left: 8px;
+    right: 8px;
+    padding: 4px 6px;
+  }
+
+  html.gt-enabled #gt-rail .gt-rail-btn {
+    width: 36px;
+    min-width: 36px;
+  }
+}
+
+@media (min-width: 485px) and (max-width: 767px) {
+  html.gt-enabled #gt-rail .gt-rail-btn[data-nav-id] { display: flex; }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  .gt-rail-pane::before, #gt-hero-glow { display: none !important; }
+  .gt-hero-scrim { background: linear-gradient(90deg, #080b12 2%, rgb(8 11 18 / 80%), rgb(8 11 18 / 45%)); }
+}
+
+@media (forced-colors: active) {
+  .gt-amb-checkbox, .gt-amb-range, .gt-amb-range::-webkit-slider-thumb { appearance: auto; }
+  .gt-amb-checkbox::after { display: none; }
+  .gt-hero-dot[aria-selected="true"] { outline: 2px solid Highlight; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(#gt-rail, #gt-hero, #gt-feedback-popover, #gt-ambient-popover) *,
+  :is(#gt-rail, #gt-hero, #gt-feedback-popover, #gt-ambient-popover) *::after,
+  html.gt-enabled :is(ytd-rich-item-renderer, ytd-grid-video-renderer, ytd-video-renderer),
+  .gt-amb-range::-webkit-slider-thumb {
+    transition: none !important;
+    animation: none !important;
+  }
+  :is(.gt-rail-btn, .gt-icon-btn, .gt-hero-cta, .gt-hero-nav-btn, .gt-fb-chip, .gt-feedback-btn):active,
+  .gt-hero-cta:hover, .gt-hero-dot:hover::after, .gt-amb-range:hover::-webkit-slider-thumb,
+  html.gt-enabled :is(ytd-rich-item-renderer, ytd-grid-video-renderer, ytd-video-renderer):active {
+    transform: none !important;
+  }
+  html.gt-enabled ytd-rich-item-renderer:hover,
+  html.gt-enabled ytd-grid-video-renderer:hover,
+  html.gt-enabled ytd-video-renderer:hover,
+  #gt-hero:hover .gt-hero-backdrop {
+    transform: none !important;
+  }
+  .gt-hero-backdrop,
+  #gt-ambient-canvas,
+  html.gt-enabled ytd-thumbnail img,
+  html.gt-enabled .ytThumbnailViewModelImage {
+    transition: none !important;
+  }
+  #gt-hero,
+  #gt-feedback-popover:not([hidden]),
+  #gt-ambient-popover:not([hidden]),
+  #gt-toast,
+  #gt-rail-tooltip:not([hidden]) {
+    animation: none !important;
+  }
+  html.gt-enabled ytd-rich-item-renderer:hover ytd-thumbnail img,
+  html.gt-enabled ytd-rich-item-renderer:hover .ytThumbnailViewModelImage,
+  html.gt-enabled ytd-grid-video-renderer:hover ytd-thumbnail img,
+  html.gt-enabled ytd-grid-video-renderer:hover .ytThumbnailViewModelImage {
+    transform: none !important;
+  }
+}
